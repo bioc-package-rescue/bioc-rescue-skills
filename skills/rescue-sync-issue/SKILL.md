@@ -2,7 +2,7 @@
 name: rescue-sync-issue
 description: Open a GitHub issue on the upstream repository of a deprecated-then-rescued Bioconductor package, telling the maintainer it was rescued and how to force-sync their GitHub repository (and switch to a `devel` default branch) so it matches the Bioconductor linear history. Use when asked to notify a maintainer about rescue commits or to "do the same" rescue notification for another package.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   category: r-packages
   author: bioc-package-rescue
   tags: bioconductor, rescue, deprecation, git, github, maintainer
@@ -27,8 +27,10 @@ exactly how to sync.
 
 ## Prerequisites
 
-- A local clone of the rescued package with a remote (usually `origin`)
-  pointing at `git@git.bioconductor.org:packages/<pkg>`.
+- A local clone of the rescued package with an `upstream` remote pointing at
+  `git@git.bioconductor.org:packages/<pkg>`, as the `rescue-clone` skill sets
+  up. Check with `git remote -v`: in a clone made straight from Bioconductor
+  that remote is `origin`, so use that name in the commands below.
 - The GitHub CLI (`gh`), authenticated with permission to open issues.
 - The package's `DESCRIPTION` lists a GitHub repository in `BugReports` or
   `URL`.
@@ -40,16 +42,16 @@ exactly how to sync.
 Read them from the Bioconductor remote:
 
 ```sh
-git fetch origin
+git fetch upstream
 grep -E '^(Package|Version|BugReports|URL)' DESCRIPTION
 # latest RELEASE_3_xx branch
-git ls-remote origin | grep -E 'RELEASE_|devel'
-git show origin/RELEASE_3_XX:DESCRIPTION | grep Version
-git show origin/devel:DESCRIPTION | grep Version
+git ls-remote upstream | grep -E 'RELEASE_|devel'
+git show upstream/RELEASE_3_XX:DESCRIPTION | grep Version
+git show upstream/devel:DESCRIPTION | grep Version
 # deprecation and revert commits
-git log --oneline -i --grep=deprecat origin/devel
+git log --oneline -i --grep=deprecat upstream/devel
 # rescue commits
-git log --format='%h %ad %an %s' --date=short -30 origin/devel
+git log --format='%h %ad %an %s' --date=short -30 upstream/devel
 ```
 
 The issue goes to the GitHub repository in `BugReports` (or `URL`). Confirm
@@ -66,12 +68,12 @@ and any existing `devel` branch:
 gh api repos/OWNER/REPO/branches --jq '.[].name'
 git fetch -q https://github.com/OWNER/REPO.git BRANCH:refs/tmp/gh-BRANCH
 # behind Bioconductor
-git rev-list --count refs/tmp/gh-BRANCH..origin/devel
+git rev-list --count refs/tmp/gh-BRANCH..upstream/devel
 # commits not in Bioconductor
-git rev-list --count origin/devel..refs/tmp/gh-BRANCH
+git rev-list --count upstream/devel..refs/tmp/gh-BRANCH
 # '-' = already in Bioconductor (patch-equivalent), '+' = not
-git cherry origin/devel refs/tmp/gh-BRANCH
-git diff --stat origin/devel refs/tmp/gh-BRANCH
+git cherry upstream/devel refs/tmp/gh-BRANCH
+git diff --stat upstream/devel refs/tmp/gh-BRANCH
 git update-ref -d refs/tmp/gh-BRANCH
 ```
 

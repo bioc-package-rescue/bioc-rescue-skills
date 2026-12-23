@@ -5,7 +5,7 @@
     {
       "name": "rescue-sync-issue",
       "source": "./",
-      "description": "Notify maintainers of rescued Bioconductor packages and tell them how to sync their GitHub repository with the Bioconductor linear history"
+      "description": "Set up rescued Bioconductor packages (fork, clone and remotes), notify their maintainers and tell them how to sync their GitHub repository with the Bioconductor linear history"
     }
   ]
 }

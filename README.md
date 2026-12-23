@@ -1,7 +1,39 @@
 # rescue-sync-issue
 
-A [Claude Code](https://claude.com/claude-code) skill for the
-[bioc-package-rescue](https://github.com/bioc-package-rescue) effort.
+[Claude Code](https://claude.com/claude-code) skills for the
+[bioc-package-rescue](https://github.com/bioc-package-rescue) effort:
+
+- [`rescue-clone`](#set-up-a-package-rescue-clone) sets up a package for
+  rescue work
+- [`rescue-sync-issue`](#notify-the-maintainer-rescue-sync-issue) tells the
+  maintainer that the package was rescued and how to sync with Bioconductor
+
+## Set up a package: rescue-clone
+
+Forks the author's GitHub repository into `bioc-package-rescue`, clones the
+package from Bioconductor, and sets up three remotes:
+
+| Remote | Points to |
+| --- | --- |
+| `upstream` | `git@git.bioconductor.org:packages/<pkg>` |
+| `origin` | `git@github.com:bioc-package-rescue/<pkg>.git` |
+| `author` | the author's GitHub repository, if there is one |
+
+The author's repository is read from `DESCRIPTION`, or else searched for on
+GitHub, in which case you are asked to choose. Without one, the rescue
+repository is created from the Bioconductor history instead of forked. The local
+`devel` branch tracks `origin/devel`, so a plain `git push` goes to the rescue
+repository, not to Bioconductor.
+
+It then checks whether the rescue and author repositories are in sync with
+Bioconductor, and warns about commits that may be missing from it. To run only
+that check on an existing clone, ask "is my clone in sync with Bioconductor?".
+
+Commits on `git.bioconductor.org` are treated as immutable. When histories
+diverge, the GitHub side is rewritten, which typically takes a force push. The
+skill prepares and checks the branch, and gives you the command to run.
+
+## Notify the maintainer: rescue-sync-issue
 
 When a Bioconductor package is deprecated for an unresponsive maintainer and
 then rescued with commits pushed directly to `git.bioconductor.org`, the
@@ -17,7 +49,7 @@ skill opens an issue on that repository that:
   to the repository's actual state (behind only, diverged, existing `devel`
   branch, ...)
 
-## Examples
+### Examples
 
 - [aertslab/RcisTarget#45](https://github.com/aertslab/RcisTarget/issues/45):
   `master` behind Bioconductor, no `devel` branch
@@ -33,12 +65,16 @@ As a Claude Code plugin:
 /plugin install rescue-sync-issue@bioc-package-rescue
 ```
 
-Or copy `skills/rescue-sync-issue/` into `~/.claude/skills/`.
+Or copy the folders in `skills/` into `~/.claude/skills/`.
 
 ## Use
 
-From a local clone of the rescued package (with a remote pointing at
-`git.bioconductor.org`), ask Claude something like:
+To set up a package, ask Claude something like:
+
+> Clone decoupleR for rescue.
+
+To notify the maintainer, from a local clone of the rescued package (with a
+remote pointing at `git.bioconductor.org`), ask:
 
 > Create an issue on the package's GitHub repository telling the maintainer
 > it was rescued and how to sync with Bioconductor.
