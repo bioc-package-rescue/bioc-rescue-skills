@@ -3,7 +3,7 @@
   "owner": { "name": "bioc-package-rescue" },
   "plugins": [
     {
-      "name": "rescue-sync-issue",
+      "name": "bioc-rescue-skills",
       "source": "./",
       "description": "Set up rescued Bioconductor packages (fork, clone and remotes), notify their maintainers and tell them how to sync their GitHub repository with the Bioconductor linear history"
     }

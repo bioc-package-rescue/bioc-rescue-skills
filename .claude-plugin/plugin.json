@@ -1,7 +1,7 @@
 {
-  "name": "rescue-sync-issue",
+  "name": "bioc-rescue-skills",
   "description": "Set up rescued Bioconductor packages (fork, clone and remotes), notify their maintainers and tell them how to sync their GitHub repository with the Bioconductor linear history",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "author": { "name": "bioc-package-rescue" },
-  "repository": "https://github.com/bioc-package-rescue/rescue-sync-issue"
+  "repository": "https://github.com/bioc-package-rescue/bioc-rescue-skills"
 }

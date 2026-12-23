@@ -1,4 +1,4 @@
-# rescue-sync-issue
+# bioc-rescue-skills
 
 [Claude Code](https://claude.com/claude-code) skills for the
 [bioc-package-rescue](https://github.com/bioc-package-rescue) effort:
@@ -61,8 +61,8 @@ skill opens an issue on that repository that:
 As a Claude Code plugin:
 
 ```text
-/plugin marketplace add bioc-package-rescue/rescue-sync-issue
-/plugin install rescue-sync-issue@bioc-package-rescue
+/plugin marketplace add bioc-package-rescue/bioc-rescue-skills
+/plugin install bioc-rescue-skills@bioc-package-rescue
 ```
 
 Or copy the folders in `skills/` into `~/.claude/skills/`.
