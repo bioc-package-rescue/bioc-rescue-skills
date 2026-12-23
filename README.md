@@ -79,4 +79,12 @@ remote pointing at `git.bioconductor.org`), ask:
 > Create an issue on the package's GitHub repository telling the maintainer
 > it was rescued and how to sync with Bioconductor.
 
-Requires the [GitHub CLI](https://cli.github.com/) (`gh`), authenticated.
+## Requirements
+
+Both skills need the [GitHub CLI](https://cli.github.com/) (`gh`),
+authenticated. `rescue-clone` also needs:
+
+- an SSH key registered with both GitHub and
+  [BiocCredentials](https://git.bioconductor.org/BiocCredentials/)
+- permission to create repositories in the `bioc-package-rescue` organization,
+  if the package has no rescue repository yet
